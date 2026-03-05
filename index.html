@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ayesh Designs – Imagination. Creation. Solution.</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet"/>
+
+<style>
+/* ============================================================
+   VARIABLES & RESET
+============================================================ */
+:root{
+  --navy:#0e1b2e;
+  --navy2:#152440;
+  --teal:#27b5c2;
+  --teal2:#1d8d98;
+  --gold:#c4974a;
+  --light:#dce8f0;
+  --lighter:#eef3f8;
+  --white:#fff;
+  --grey:#8899aa;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Montserrat',sans-serif;background:var(--white);overflow-x:hidden;}
+img{display:block;width:100%;height:100%;object-fit:cover;}
+
+/* ============================================================
+   NAVBAR
+============================================================ */
+#topnav{
+  position:fixed;top:0;left:0;right:0;z-index:9999;
+  background:rgba(10,18,32,0.96);
+  backdrop-filter:blur(12px);
+  padding:12px 0;
+  transition:padding .3s,box-shadow .3s;
+}
+#topnav.scrolled{padding:8px 0;box-shadow:0 4px 40px rgba(0,0,0,.5);}
+.nav-brand{
+  font-family:'Cinzel',serif;
+  color:var(--teal)!important;
+  font-size:1.15rem;
+  letter-spacing:3px;
+  text-decoration:none;
+  font-weight:600;
+}
+.nav-brand span{color:var(--white);}
+.nav-menu{display:flex;gap:4px;align-items:center;list-style:none;margin:0;}
+.nav-menu a{
+  color:rgba(255,255,255,.72)!important;
+  font-size:.72rem;letter-spacing:1.8px;text-transform:uppercase;
+  padding:6px 12px!important;text-decoration:none;
+  transition:color .3s;position:relative;
+}
+.nav-menu a::after{
+  content:'';position:absolute;bottom:0;left:12px;right:12px;
+  height:1px;background:var(--teal);transform:scaleX(0);
+  transition:transform .3s;
+}
+.nav-menu a:hover{color:var(--teal)!important;}
+.nav-menu a:hover::after{transform:scaleX(1);}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.nav-toggle span{width:24px;height:2px;background:var(--white);transition:.3s;}
+@media(max-width:768px){
+  .nav-toggle{display:flex;}
+  .nav-menu{
+    display:none;flex-direction:column;position:absolute;
+    top:100%;left:0;right:0;background:rgba(10,18,32,.98);
+    padding:20px;gap:0;
+  }
+  .nav-menu.open{display:flex;}
+  .nav-menu a{padding:12px 16px!important;border-bottom:1px solid rgba(255,255,255,.06);}
+}
+
+/* ============================================================
+   HERO
+============================================================ */
+#hero{
+  min-height:100vh;position:relative;
+  background:linear-gradient(160deg,#061120 0%,#0e2240 35%,#0b3545 65%,#061120 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+/* Particle dots */
+#hero-canvas{position:absolute;inset:0;z-index:0;}
+/* Glow orbs */
+.g-orb{position:absolute;border-radius:50%;filter:blur(80px);animation:gFloat 10s ease-in-out infinite;}
+.g1{width:500px;height:500px;background:rgba(39,181,194,.1);top:-150px;right:-50px;animation-delay:0s;}
+.g2{width:350px;height:350px;background:rgba(196,151,74,.08);bottom:-80px;left:5%;animation-delay:4s;}
+.g3{width:280px;height:280px;background:rgba(39,181,194,.07);top:40%;right:20%;animation-delay:7s;}
+@keyframes gFloat{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-40px) scale(1.04);}}
+
+.hero-wrap{position:relative;z-index:2;text-align:center;padding:120px 20px 80px;}
+.hero-eyebrow{
+  display:inline-block;font-size:.68rem;letter-spacing:6px;text-transform:uppercase;
+  color:var(--teal);margin-bottom:22px;
+  opacity:0;animation:aUp .9s ease .3s forwards;
+}
+.hero-eyebrow::before,.hero-eyebrow::after{
+  content:'';display:inline-block;width:30px;height:1px;
+  background:var(--teal);vertical-align:middle;margin:0 12px;opacity:.6;
+}
+.hero-name{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.5rem,9vw,8rem);
+  font-weight:700;color:var(--white);line-height:1;
+  margin-bottom:14px;
+  opacity:0;animation:aUp .9s ease .55s forwards;
+}
+.hero-name em{color:var(--teal);font-style:normal;}
+.hero-tagline{
+  font-size:clamp(.75rem,1.5vw,.88rem);
+  letter-spacing:5px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:44px;
+  opacity:0;animation:aUp .9s ease .8s forwards;
+}
+.hero-btns{
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:aUp .9s ease 1.05s forwards;
+}
+.btn-primary-hero{
+  padding:14px 40px;background:var(--teal);color:var(--white);
+  font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  text-decoration:none;border:none;transition:all .3s;
+}
+.btn-primary-hero:hover{background:var(--teal2);color:var(--white);transform:translateY(-3px);box-shadow:0 12px 30px rgba(39,181,194,.35);}
+.btn-outline-hero{
+  padding:14px 40px;background:transparent;color:var(--white);
+  font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  text-decoration:none;border:1.5px solid rgba(255,255,255,.3);transition:all .3s;
+}
+.btn-outline-hero:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px);}
+
+/* Scroll arrow */
+.scroll-down{
+  position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
+  z-index:2;opacity:0;animation:fadeIn 1s ease 1.8s forwards;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.scroll-down .arrow{
+  width:20px;height:30px;
+  border:2px solid rgba(255,255,255,.25);border-radius:10px;position:relative;
+}
+.scroll-down .arrow::after{
+  content:'';width:3px;height:7px;background:var(--teal);
+  border-radius:2px;position:absolute;top:4px;left:50%;transform:translateX(-50%);
+  animation:scrollBob 2s ease infinite;
+}
+.scroll-down span{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.3);}
+@keyframes scrollBob{0%{opacity:1;top:4px;}100%{opacity:0;top:16px;}}
+@keyframes aUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeIn{to{opacity:1;}}
+
+/* ============================================================
+   SECTION COMMONS
+============================================================ */
+.sec-label{
+  font-size:.65rem;letter-spacing:5px;text-transform:uppercase;
+  color:var(--teal);font-weight:600;display:block;margin-bottom:10px;
+}
+.sec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);
+  font-weight:700;color:var(--navy);line-height:1.2;
+}
+.sec-line{
+  width:44px;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  margin:16px 0 24px;border-radius:2px;
+}
+.sec-line.center{margin-left:auto;margin-right:auto;}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .75s ease,transform .75s ease;}
+.reveal.vis{opacity:1;transform:translateY(0);}
+.reveal-l{opacity:0;transform:translateX(-36px);transition:opacity .75s ease,transform .75s ease;}
+.reveal-l.vis{opacity:1;transform:translateX(0);}
+.reveal-r{opacity:0;transform:translateX(36px);transition:opacity .75s ease,transform .75s ease;}
+.reveal-r.vis{opacity:1;transform:translateX(0);}
+
+/* ============================================================
+   ABOUT
+============================================================ */
+#about{background:var(--lighter);padding:96px 0 80px;}
+#about .about-inner{max-width:740px;margin:0 auto;text-align:center;}
+#about .about-body{
+  font-size:.93rem;line-height:1.95;color:#445566;margin-bottom:32px;
+}
+#about .about-quote{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:1.2rem;color:var(--navy);margin:32px auto 8px;
+  border-top:1px solid #d0dde8;padding-top:28px;
+}
+#about .quote-by{font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--teal);}
+
+/* Stats row */
+.stats-row{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+  background:#d0dde8;margin-top:56px;
+  border:1px solid #d0dde8;
+}
+.stat-box{
+  background:var(--white);padding:28px 10px;text-align:center;
+  transition:background .3s;
+}
+.stat-box:hover{background:#f0f7fb;}
+.stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.4rem;font-weight:700;color:var(--navy);line-height:1;
+  margin-bottom:6px;
+}
+.stat-num span{color:var(--teal);}
+.stat-lbl{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--grey);}
+@media(max-width:576px){.stats-row{grid-template-columns:repeat(2,1fr);}}
+
+/* ============================================================
+   PORTFOLIO
+============================================================ */
+#portfolio{background:var(--white);padding:90px 0 60px;}
+#portfolio .sec-title{color:var(--navy);}
+
+/* Masonry-like grid – fixed sizes matching screenshot */
+.port-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:200px;
+  gap:5px;
+  margin-top:36px;
+}
+/* Wide items */
+.port-wide{grid-column:span 2;}
+.port-tall{grid-row:span 2;}
+
+@media(max-width:991px){
+  .port-grid{grid-template-columns:repeat(3,1fr);grid-auto-rows:175px;}
+  .port-wide{grid-column:span 2;}
+}
+@media(max-width:640px){
+  .port-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:155px;}
+  .port-wide{grid-column:span 1;}
+  .port-tall{grid-row:span 1;}
+}
+
+.port-item{
+  position:relative;overflow:hidden;cursor:pointer;
+}
+.port-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .55s cubic-bezier(.25,.46,.45,.94);
+}
+.port-item:hover img{transform:scale(1.1);}
+.port-cap{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,rgba(39,181,194,.82),rgba(14,27,46,.88));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .4s ease;padding:20px;
+}
+.port-item:hover .port-cap{opacity:1;}
+.port-cap .p-icon{color:var(--white);font-size:1.6rem;margin-bottom:8px;}
+.port-cap .p-title{
+  color:var(--white);font-size:.72rem;letter-spacing:2px;
+  text-transform:uppercase;text-align:center;
+}
+.port-cap .p-cat{
+  color:rgba(255,255,255,.65);font-size:.62rem;letter-spacing:1.5px;
+  text-transform:uppercase;margin-top:4px;
+}
+
+/* ============================================================
+   CTA STRIPE
+============================================================ */
+#cta-stripe{
+  background:linear-gradient(90deg,var(--navy) 0%,#0b3545 100%);
+  padding:60px 0;text-align:center;position:relative;overflow:hidden;
+}
+#cta-stripe::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Ccircle cx='40' cy='40' r='1' fill='%2327b5c2' fill-opacity='.08'/%3E%3C/svg%3E");
+}
+#cta-stripe h3{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.2rem,3vw,1.75rem);color:var(--white);
+  margin-bottom:8px;position:relative;
+}
+#cta-stripe p{
+  color:rgba(255,255,255,.55);font-size:.8rem;letter-spacing:2px;
+  margin-bottom:28px;position:relative;
+}
+.btn-stripe{
+  display:inline-block;padding:13px 40px;background:var(--teal);
+  color:var(--white);font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  text-decoration:none;position:relative;transition:all .3s;
+}
+.btn-stripe:hover{background:var(--teal2);color:var(--white);transform:translateY(-3px);box-shadow:0 12px 30px rgba(39,181,194,.3);}
+
+/* ============================================================
+   SERVICES
+============================================================ */
+#services{padding:0;}
+/* Top dark banner */
+.srv-banner{
+  background:linear-gradient(135deg,var(--navy) 0%,#0e2a40 100%);
+  padding:90px 0 70px;position:relative;overflow:hidden;
+}
+.srv-banner::after{
+  content:'';position:absolute;bottom:-1px;left:0;right:0;height:60px;
+  background:var(--lighter);clip-path:ellipse(55% 100% at 50% 100%);
+}
+.srv-banner .sec-title{color:var(--white);}
+/* Grid of 3 image cards */
+.srv-img-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+  margin-top:40px;
+}
+@media(max-width:767px){.srv-img-grid{grid-template-columns:1fr;}}
+.srv-img-card{
+  position:relative;height:280px;overflow:hidden;
+}
+.srv-img-card img{transition:transform .6s ease;}
+.srv-img-card:hover img{transform:scale(1.07);}
+.srv-img-card .srv-label{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(to top,rgba(14,27,46,.9) 0%,transparent 100%);
+  padding:24px 20px 18px;
+  color:var(--white);font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
+  font-weight:600;
+}
+
+/* Four service cards */
+.srv-cards{background:var(--lighter);padding:60px 0 90px;}
+.srv-card{
+  background:var(--white);padding:36px 28px;
+  border-bottom:3px solid transparent;
+  transition:all .4s ease;position:relative;overflow:hidden;
+  height:100%;
+}
+.srv-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  transform:scaleX(0);transition:transform .4s;
+}
+.srv-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(39,181,194,.12);}
+.srv-card:hover::after{transform:scaleX(1);}
+.srv-icon-wrap{
+  width:54px;height:54px;border-radius:10px;
+  background:linear-gradient(135deg,var(--teal),var(--teal2));
+  display:flex;align-items:center;justify-content:center;
+  color:var(--white);font-size:1.25rem;margin-bottom:20px;
+}
+.srv-card h5{
+  font-family:'Playfair Display',serif;font-size:1.05rem;
+  color:var(--navy);margin-bottom:10px;
+}
+.srv-card p{font-size:.83rem;color:var(--grey);line-height:1.75;margin-bottom:18px;}
+.srv-link{
+  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--teal);text-decoration:none;
+  border-bottom:1px solid var(--teal);padding-bottom:2px;
+  transition:color .3s,border-color .3s;
+}
+.srv-link:hover{color:var(--gold);border-color:var(--gold);}
+
+/* ============================================================
+   TOOLS TICKER
+============================================================ */
+#ticker{background:var(--navy);padding:22px 0;overflow:hidden;}
+.tick-track{display:flex;gap:56px;animation:tickScroll 22s linear infinite;white-space:nowrap;}
+.tick-item{
+  display:inline-flex;align-items:center;gap:10px;
+  color:rgba(255,255,255,.38);font-size:.7rem;letter-spacing:2.5px;text-transform:uppercase;
+}
+.tick-item i{color:var(--teal);font-size:.95rem;}
+@keyframes tickScroll{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ============================================================
+   TESTIMONIALS
+============================================================ */
+#testimonials{background:var(--white);padding:90px 0;}
+.test-card{
+  background:var(--lighter);padding:38px 32px 32px;
+  border-left:4px solid var(--teal);position:relative;height:100%;
+  transition:box-shadow .4s,transform .4s;
+}
+.test-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(39,181,194,.1);}
+.test-quote-mark{
+  font-family:'Playfair Display',serif;font-size:7rem;
+  color:var(--teal);opacity:.1;position:absolute;
+  top:-18px;left:22px;line-height:1;pointer-events:none;
+}
+.test-stars{color:var(--gold);font-size:.8rem;margin-bottom:14px;}
+.test-body{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:.92rem;line-height:1.85;color:#334;
+  margin-bottom:22px;position:relative;z-index:1;
+}
+.test-name{font-size:.72rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);font-weight:700;}
+.test-role{font-size:.68rem;color:var(--grey);margin-top:3px;}
+.test-avatar{
+  width:46px;height:46px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--teal);flex-shrink:0;
+}
+
+/* ============================================================
+   CONTACT
+============================================================ */
+#contact{
+  background:linear-gradient(150deg,var(--navy) 0%,#0b3545 100%);
+  padding:90px 0;position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;
+  top:-120px;right:-120px;width:450px;height:450px;border-radius:50%;
+  background:rgba(39,181,194,.06);filter:blur(70px);
+}
+#contact::after{
+  content:'';position:absolute;
+  bottom:-80px;left:-80px;width:350px;height:350px;border-radius:50%;
+  background:rgba(196,151,74,.05);filter:blur(70px);
+}
+#contact .sec-title{color:var(--white);}
+.contact-info{margin-top:30px;}
+.ci-row{display:flex;gap:16px;align-items:flex-start;margin-bottom:26px;}
+.ci-icon{
+  width:44px;height:44px;flex-shrink:0;
+  border:1.5px solid rgba(39,181,194,.5);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal);font-size:.95rem;transition:all .3s;
+}
+.ci-row:hover .ci-icon{background:var(--teal);color:var(--white);border-color:var(--teal);}
+.ci-text strong{
+  display:block;color:var(--white);font-size:.68rem;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;
+}
+.ci-text span{color:rgba(255,255,255,.55);font-size:.84rem;}
+
+/* Form */
+.c-form .cf{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  color:var(--white);padding:14px 18px;font-size:.84rem;
+  border-radius:0;transition:border-color .3s;width:100%;margin-bottom:14px;
+  font-family:'Montserrat',sans-serif;
+}
+.c-form .cf::placeholder{color:rgba(255,255,255,.3);}
+.c-form .cf:focus{outline:none;border-color:var(--teal);background:rgba(255,255,255,.09);}
+.c-form textarea.cf{resize:none;height:118px;}
+.btn-send{
+  width:100%;padding:14px;background:var(--teal);
+  color:var(--white);border:none;font-size:.72rem;letter-spacing:3px;
+  text-transform:uppercase;cursor:pointer;font-family:'Montserrat',sans-serif;
+  transition:all .3s;
+}
+.btn-send:hover{background:var(--teal2);transform:translateY(-2px);box-shadow:0 12px 30px rgba(39,181,194,.3);}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+footer{background:#060d18;padding:40px 0 28px;text-align:center;}
+.foot-brand{
+  font-family:'Cinzel',serif;color:var(--teal);font-size:1.15rem;
+  letter-spacing:4px;display:block;margin-bottom:18px;
+}
+.foot-links{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 20px;margin-bottom:20px;}
+.foot-links a{color:rgba(255,255,255,.4);font-size:.65rem;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:color .3s;}
+.foot-links a:hover{color:var(--teal);}
+.foot-social{display:flex;justify-content:center;gap:16px;margin-bottom:22px;}
+.foot-social a{
+  width:36px;height:36px;border:1px solid rgba(255,255,255,.12);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.4);font-size:.85rem;
+  transition:all .3s;text-decoration:none;
+}
+.foot-social a:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-3px);}
+.foot-copy{color:rgba(255,255,255,.25);font-size:.65rem;letter-spacing:1.5px;}
+
+/* ============================================================
+   BACK TO TOP
+============================================================ */
+#btt{
+  position:fixed;bottom:28px;right:28px;
+  width:42px;height:42px;background:var(--teal);
+  color:var(--white);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;opacity:0;pointer-events:none;
+  transition:all .3s;z-index:9000;
+}
+#btt.show{opacity:1;pointer-events:all;}
+#btt:hover{background:var(--teal2);transform:translateY(-4px);}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<nav id="topnav">
+  <div class="container d-flex align-items-center justify-content-between">
+    <a href="#hero" class="nav-brand">AYESH <span>DESIGNS</span></a>
+    <div class="nav-toggle" id="navToggle">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="g-orb g1"></div>
+  <div class="g-orb g2"></div>
+  <div class="g-orb g3"></div>
+
+  <div class="hero-wrap">
+    <span class="hero-eyebrow">Creative Portfolio Studio</span>
+    <h1 class="hero-name">Ayesh<br><em>Designs</em></h1>
+    <p class="hero-tagline">Imagination &nbsp;·&nbsp; Creation &nbsp;·&nbsp; Solution</p>
+    <div class="hero-btns">
+      <a href="#portfolio" class="btn-primary-hero">View Portfolio</a>
+      <a href="#contact" class="btn-outline-hero">Hire Me</a>
+    </div>
+  </div>
+
+  <div class="scroll-down">
+    <div class="arrow"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT
+============================================================ -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner reveal">
+      <span class="sec-label">Who I Am</span>
+      <h2 class="sec-title">About Ayesh Designs</h2>
+      <div class="sec-line center"></div>
+      <p class="about-body">
+        I've had the opportunity to work on a number of incredible projects that I'm pleased to share.
+        Not only do I enjoy rising to the challenge of my work, but also sharing details about the creative process
+        behind each project. Feel free to browse through my portfolio, and get in touch if you have a project in mind
+        that you'd like to explore together.
+      </p>
+      <p class="about-quote">"Creativity is intelligence having fun."</p>
+      <p class="quote-by">— Albert Einstein</p>
+    </div>
+
+    <div class="stats-row reveal" style="transition-delay:.25s;">
+      <div class="stat-box">
+        <div class="stat-num"><span id="cnt1">0</span>+</div>
+        <div class="stat-lbl">Projects Done</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num"><span id="cnt2">0</span>+</div>
+        <div class="stat-lbl">Happy Clients</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num"><span id="cnt3">0</span>+</div>
+        <div class="stat-lbl">Awards Won</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num"><span id="cnt4">0</span>+</div>
+        <div class="stat-lbl">Years Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PORTFOLIO
+============================================================ -->
+<section id="portfolio">
+  <div class="container-fluid px-3">
+    <div class="text-center reveal">
+      <span class="sec-label">My Work</span>
+      <h2 class="sec-title" style="color:var(--navy);">Portfolio</h2>
+      <div class="sec-line center"></div>
+    </div>
+
+    <div class="port-grid">
+
+      <!-- Row 1 -->
+      <div class="port-item port-wide reveal">
+        <img src="https://images.unsplash.com/photo-1504439468489-c8920d796a29?w=700&auto=format&fit=crop" alt="Faith & Family"/>
+        <div class="port-cap"><i class="fas fa-cross p-icon"></i><div class="p-title">Faith &amp; Family</div><div class="p-cat">Church Flyer</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&auto=format&fit=crop" alt="Travel"/>
+        <div class="port-cap"><i class="fas fa-globe p-icon"></i><div class="p-title">Wander Far</div><div class="p-cat">Travel Editorial</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1614624532983-4ce03382d63d?w=400&auto=format&fit=crop" alt="Escape"/>
+        <div class="port-cap"><i class="fas fa-mountain p-icon"></i><div class="p-title">Escape</div><div class="p-cat">Digital Art</div></div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&auto=format&fit=crop" alt="Book Cover"/>
+        <div class="port-cap"><i class="fas fa-book p-icon"></i><div class="p-title">Witness</div><div class="p-cat">Book Cover</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400&auto=format&fit=crop" alt="Clear View"/>
+        <div class="port-cap"><i class="fas fa-eye p-icon"></i><div class="p-title">Clear View</div><div class="p-cat">Product Design</div></div>
+      </div>
+      <div class="port-item port-wide reveal">
+        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=700&auto=format&fit=crop" alt="Music"/>
+        <div class="port-cap"><i class="fas fa-music p-icon"></i><div class="p-title">Lil&apos; Something</div><div class="p-cat">Music Promo</div></div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="port-item port-wide reveal">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=700&auto=format&fit=crop" alt="Youth"/>
+        <div class="port-cap"><i class="fas fa-fire p-icon"></i><div class="p-title">Youth Active</div><div class="p-cat">Event Poster</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1603574670812-d24560880210?w=400&auto=format&fit=crop" alt="Suffering"/>
+        <div class="port-cap"><i class="fas fa-heart-broken p-icon"></i><div class="p-title">Suffering</div><div class="p-cat">Dark Poster</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=400&auto=format&fit=crop" alt="App UI"/>
+        <div class="port-cap"><i class="fas fa-mobile-alt p-icon"></i><div class="p-title">App UI</div><div class="p-cat">UI / UX Design</div></div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=400&auto=format&fit=crop" alt="Postage"/>
+        <div class="port-cap"><i class="fas fa-stamp p-icon"></i><div class="p-title">Palestinian Postage</div><div class="p-cat">Stamp Design</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&auto=format&fit=crop" alt="Open House"/>
+        <div class="port-cap"><i class="fas fa-home p-icon"></i><div class="p-title">Open House</div><div class="p-cat">Real Estate</div></div>
+      </div>
+      <div class="port-item port-wide reveal">
+        <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?w=700&auto=format&fit=crop" alt="Branding"/>
+        <div class="port-cap"><i class="fas fa-layer-group p-icon"></i><div class="p-title">Convey The Call</div><div class="p-cat">Conference Branding</div></div>
+      </div>
+
+      <!-- Row 5 -->
+      <div class="port-item port-tall port-wide reveal">
+        <img src="https://images.unsplash.com/photo-1618005198919-d3d4b5a92ead?w=700&auto=format&fit=crop" alt="Smoke Art"/>
+        <div class="port-cap"><i class="fas fa-wind p-icon"></i><div class="p-title">Smoke Art</div><div class="p-cat">Photo Manipulation</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&auto=format&fit=crop" alt="Pillars"/>
+        <div class="port-cap"><i class="fas fa-columns p-icon"></i><div class="p-title">Pillars</div><div class="p-cat">Brand Identity</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=400&auto=format&fit=crop" alt="Social"/>
+        <div class="port-cap"><i class="fas fa-share-alt p-icon"></i><div class="p-title">Teal Campaign</div><div class="p-cat">Social Media</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&auto=format&fit=crop" alt="Landscape"/>
+        <div class="port-cap"><i class="fas fa-image p-icon"></i><div class="p-title">Neon Series</div><div class="p-cat">Digital Poster</div></div>
+      </div>
+      <div class="port-item reveal">
+        <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=400&auto=format&fit=crop" alt="Food"/>
+        <div class="port-cap"><i class="fas fa-utensils p-icon"></i><div class="p-title">Titi &amp; Tata</div><div class="p-cat">Restaurant Promo</div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA STRIPE
+============================================================ -->
+<section id="cta-stripe">
+  <div class="container reveal">
+    <h3>Start your design today with a free consultation</h3>
+    <p>Let's create something extraordinary together</p>
+    <a href="#contact" class="btn-stripe">Get In Touch</a>
+  </div>
+</section>
+
+<!-- ============================================================
+     TOOLS TICKER
+============================================================ -->
+<section id="ticker">
+  <div style="overflow:hidden;">
+    <div class="tick-track">
+      <span class="tick-item"><i class="fab fa-adobe"></i>Photoshop</span>
+      <span class="tick-item"><i class="fab fa-figma"></i>Figma</span>
+      <span class="tick-item"><i class="fas fa-pen-nib"></i>Illustrator</span>
+      <span class="tick-item"><i class="fab fa-html5"></i>HTML5</span>
+      <span class="tick-item"><i class="fab fa-css3-alt"></i>CSS3</span>
+      <span class="tick-item"><i class="fas fa-film"></i>After Effects</span>
+      <span class="tick-item"><i class="fas fa-print"></i>Print Design</span>
+      <span class="tick-item"><i class="fas fa-mobile-alt"></i>UI/UX</span>
+      <span class="tick-item"><i class="fab fa-wordpress"></i>WordPress</span>
+      <span class="tick-item"><i class="fas fa-camera"></i>Photography</span>
+      <!-- duplicate for seamless loop -->
+      <span class="tick-item"><i class="fab fa-adobe"></i>Photoshop</span>
+      <span class="tick-item"><i class="fab fa-figma"></i>Figma</span>
+      <span class="tick-item"><i class="fas fa-pen-nib"></i>Illustrator</span>
+      <span class="tick-item"><i class="fab fa-html5"></i>HTML5</span>
+      <span class="tick-item"><i class="fab fa-css3-alt"></i>CSS3</span>
+      <span class="tick-item"><i class="fas fa-film"></i>After Effects</span>
+      <span class="tick-item"><i class="fas fa-print"></i>Print Design</span>
+      <span class="tick-item"><i class="fas fa-mobile-alt"></i>UI/UX</span>
+      <span class="tick-item"><i class="fab fa-wordpress"></i>WordPress</span>
+      <span class="tick-item"><i class="fas fa-camera"></i>Photography</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     SERVICES
+============================================================ -->
+<section id="services">
+  <!-- Banner with 3 image cards -->
+  <div class="srv-banner">
+    <div class="container">
+      <div class="text-center reveal">
+        <span class="sec-label" style="color:var(--teal);">What I Do</span>
+        <h2 class="sec-title">Services</h2>
+        <div class="sec-line center"></div>
+      </div>
+      <div class="srv-img-grid reveal">
+        <div class="srv-img-card">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&auto=format&fit=crop" alt="Branding"/>
+          <div class="srv-label"><i class="fas fa-paint-brush me-2"></i>Graphic Design</div>
+        </div>
+        <div class="srv-img-card">
+          <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&auto=format&fit=crop" alt="Marketing"/>
+          <div class="srv-label"><i class="fas fa-bullhorn me-2"></i>Marketing</div>
+        </div>
+        <div class="srv-img-card">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&auto=format&fit=crop" alt="Web Design"/>
+          <div class="srv-label"><i class="fas fa-laptop-code me-2"></i>Web Design</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 service cards -->
+  <div class="srv-cards">
+    <div class="container">
+      <div class="row g-4 reveal">
+        <div class="col-lg-3 col-md-6">
+          <div class="srv-card">
+            <div class="srv-icon-wrap"><i class="fas fa-paint-brush"></i></div>
+            <h5>Graphic Design</h5>
+            <p>Visuals that communicate your brand story with clarity, style, and lasting impact.</p>
+            <a href="#contact" class="srv-link">Learn More</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="srv-card">
+            <div class="srv-icon-wrap" style="background:linear-gradient(135deg,#c4974a,#8a6020);"><i class="fas fa-bullhorn"></i></div>
+            <h5>Marketing</h5>
+            <p>Strategies and materials that amplify your message and reach the right audience.</p>
+            <a href="#contact" class="srv-link">Learn More</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="srv-card">
+            <div class="srv-icon-wrap" style="background:linear-gradient(135deg,#5a2a7a,#8a3a9a);"><i class="fas fa-laptop-code"></i></div>
+            <h5>Web Design</h5>
+            <p>Beautiful, responsive websites designed with purpose and user experience in mind.</p>
+            <a href="#contact" class="srv-link">Learn More</a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <div class="srv-card">
+            <div class="srv-icon-wrap" style="background:linear-gradient(135deg,#2a5a3a,#3a9a5a);"><i class="fas fa-id-card"></i></div>
+            <h5>Branding</h5>
+            <p>Complete brand identity — logo, colours, typography, and a full style guide.</p>
+            <a href="#contact" class="srv-link">Learn More</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+============================================================ -->
+<section id="testimonials">
+  <div class="container">
+    <div class="text-center reveal">
+      <span class="sec-label">Kind Words</span>
+      <h2 class="sec-title">Testimonials</h2>
+      <div class="sec-line center"></div>
+    </div>
+    <div class="row g-4 mt-1">
+
+      <div class="col-lg-4 col-md-6 reveal">
+        <div class="test-card">
+          <div class="test-quote-mark">"</div>
+          <div class="test-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="test-body">Working with Ayesh was an incredible experience. The designs exceeded all our expectations and really brought our vision to life in ways we never imagined possible.</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <div class="test-avatar">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&auto=format&fit=crop" alt="Sarah M"/>
+            </div>
+            <div>
+              <div class="test-name">Sarah M.</div>
+              <div class="test-role">Church Communications Director</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.15s;">
+        <div class="test-card">
+          <div class="test-quote-mark">"</div>
+          <div class="test-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+          </div>
+          <p class="test-body">Ayesh has a true gift for capturing exactly what you want. Turnaround was lightning fast and the quality was absolutely outstanding. Would not use anyone else!</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <div class="test-avatar">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&auto=format&fit=crop" alt="James K"/>
+            </div>
+            <div>
+              <div class="test-name">James K.</div>
+              <div class="test-role">Event Coordinator</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6 reveal" style="transition-delay:.3s;">
+        <div class="test-card">
+          <div class="test-quote-mark">"</div>
+          <div class="test-stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+          </div>
+          <p class="test-body">I've used many designers over the years but Ayesh is on another level. Creative, professional, always on time. Truly one of the best in the business.</p>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <div class="test-avatar">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&auto=format&fit=crop" alt="Nadia R"/>
+            </div>
+            <div>
+              <div class="test-name">Nadia R.</div>
+              <div class="test-role">Small Business Owner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CONTACT
+============================================================ -->
+<section id="contact">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="row g-5 align-items-start">
+
+      <div class="col-lg-5 reveal-l">
+        <span class="sec-label">Let's Talk</span>
+        <h2 class="sec-title">Get In Touch</h2>
+        <div class="sec-line"></div>
+        <p style="color:rgba(255,255,255,.55);font-size:.86rem;line-height:1.85;margin-bottom:36px;">
+          Have a project in mind? I'd love to hear from you. Send a message and I'll respond as soon as possible.
+        </p>
+        <div class="contact-info">
+          <div class="ci-row">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div class="ci-text">
+              <strong>Email</strong>
+              <span>ayesh@ayeshdesigns.com</span>
+            </div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-icon"><i class="fas fa-phone"></i></div>
+            <div class="ci-text">
+              <strong>Phone</strong>
+              <span>+1 (555) 000-0000</span>
+            </div>
+          </div>
+          <div class="ci-row">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="ci-text">
+              <strong>Location</strong>
+              <span>Available Worldwide — Remote</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-7 reveal-r">
+        <div class="c-form">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <input type="text" class="cf" placeholder="Your Name" id="cf-name"/>
+            </div>
+            <div class="col-md-6">
+              <input type="email" class="cf" placeholder="Your Email" id="cf-email"/>
+            </div>
+            <div class="col-12">
+              <input type="text" class="cf" placeholder="Subject" id="cf-subject"/>
+            </div>
+            <div class="col-12">
+              <textarea class="cf" placeholder="Your Message" id="cf-msg"></textarea>
+            </div>
+            <div class="col-12">
+              <button class="btn-send" id="btnSend">Send Message</button>
+            </div>
+            <div class="col-12" id="form-feedback" style="font-size:.78rem;display:none;"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer>
+  <div class="container">
+    <span class="foot-brand">AYESH DESIGNS</span>
+    <ul class="foot-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="foot-social">
+      <a href="#"><i class="fab fa-facebook-f"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+      <a href="#"><i class="fab fa-behance"></i></a>
+      <a href="#"><i class="fab fa-dribbble"></i></a>
+      <a href="#"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <p class="foot-copy">&copy; 2024 Ayesh Designs. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="btt" title="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ============================================================
+   HERO PARTICLE CANVAS
+============================================================ */
+(function(){
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  let pts = [];
+
+  function resize(){
+    canvas.width = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  for(let i=0;i<90;i++){
+    pts.push({
+      x: Math.random()*window.innerWidth,
+      y: Math.random()*window.innerHeight,
+      vx:(Math.random()-.5)*.35,
+      vy:(Math.random()-.5)*.35,
+      r: Math.random()*1.8+.5,
+      a: Math.random()*.6+.1
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pts.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>canvas.width) p.vx*=-1;
+      if(p.y<0||p.y>canvas.height) p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(39,181,194,${p.a})`;
+      ctx.fill();
+    });
+    // Lines
+    pts.forEach((a,i)=>{
+      pts.slice(i+1).forEach(b=>{
+        const d=Math.hypot(a.x-b.x,a.y-b.y);
+        if(d<120){
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+          ctx.strokeStyle=`rgba(39,181,194,${.06*(1-d/120)})`;
+          ctx.lineWidth=.5;ctx.stroke();
+        }
+      });
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ============================================================
+   NAVBAR SCROLL & TOGGLE
+============================================================ */
+const nav = document.getElementById('topnav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled', window.scrollY>60);
+  document.getElementById('btt').classList.toggle('show', window.scrollY>400);
+});
+
+document.getElementById('navToggle').addEventListener('click',()=>{
+  document.getElementById('navMenu').classList.toggle('open');
+});
+document.querySelectorAll('#navMenu a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navMenu').classList.remove('open'));
+});
+
+/* ============================================================
+   SMOOTH SCROLL
+============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t) window.scrollTo({top:t.offsetTop-65,behavior:'smooth'});
+  });
+});
+
+/* ============================================================
+   SCROLL REVEAL
+============================================================ */
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      io.unobserve(e.target);
+    }
+  });
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>io.observe(el));
+
+/* ============================================================
+   COUNTER ANIMATION
+============================================================ */
+function animCount(id, target){
+  let n=0;
+  const el=document.getElementById(id);
+  const step=Math.ceil(target/60);
+  const t=setInterval(()=>{
+    n=Math.min(n+step,target);
+    el.textContent=n;
+    if(n>=target) clearInterval(t);
+  },30);
+}
+const cio=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      animCount('cnt1',200);
+      animCount('cnt2',150);
+      animCount('cnt3',12);
+      animCount('cnt4',8);
+      cio.unobserve(e.target);
+    }
+  });
+},{threshold:0.5});
+cio.observe(document.querySelector('.stats-row'));
+
+/* ============================================================
+   CONTACT FORM
+============================================================ */
+document.getElementById('btnSend').addEventListener('click',()=>{
+  const n=document.getElementById('cf-name').value.trim();
+  const e=document.getElementById('cf-email').value.trim();
+  const s=document.getElementById('cf-subject').value.trim();
+  const m=document.getElementById('cf-msg').value.trim();
+  const fb=document.getElementById('form-feedback');
+  const fields=[document.getElementById('cf-name'),document.getElementById('cf-email'),
+                document.getElementById('cf-subject'),document.getElementById('cf-msg')];
+  let ok=true;
+  fields.forEach(f=>{
+    if(!f.value.trim()){f.style.borderColor='#e05555';ok=false;}
+    else f.style.borderColor='';
+  });
+  if(!ok){
+    fb.style.display='block';fb.style.color='#e05555';
+    fb.textContent='Please fill in all fields.';return;
+  }
+  const btn=document.getElementById('btnSend');
+  btn.textContent='Sending…';btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='Message Sent ✓';btn.style.background='#2a9a5a';
+    fb.style.display='block';fb.style.color='#3dd58a';
+    fb.textContent='Thank you! I\'ll get back to you shortly.';
+    fields.forEach(f=>f.value='');
+    setTimeout(()=>{btn.textContent='Send Message';btn.style.background='';btn.disabled=false;
+                    fb.style.display='none';},4000);
+  },1200);
+});
+
+/* ============================================================
+   BACK TO TOP
+============================================================ */
+document.getElementById('btt').addEventListener('click',()=>{window.scrollTo({top:0,behavior:'smooth'});});
+</script>
+</body>
+</html>
